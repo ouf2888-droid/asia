@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASIA COSMETICS | متجر إلكتروني</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#181412',
+            champagne: '#F9F3EC',
+            blush: '#EFE3D8',
+            gold: '#B88A44',
+            goldLight: '#E8D5B5',
+            rosewood: '#7C4A3A',
+          },
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          boxShadow: {
+            luxury: '0 16px 40px -14px rgba(24, 20, 18, 0.16)',
+            card: '0 8px 24px -8px rgba(24, 20, 18, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #FCF9F5;
+      color: #181412;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    #splashScreen { transition: opacity 0.45s ease, visibility 0.45s ease; }
+    #splashScreen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#FCF9F5] text-obsidian selection:bg-gold/20">
+
+  <!-- Splash Screen -->
+  <div id="splashScreen" class="fixed inset-0 z-[80] bg-obsidian text-champagne flex flex-col items-center justify-center px-6 text-center cursor-pointer select-none">
+    <div class="animate-fade-up flex flex-col items-center">
+      <div class="w-20 h-20 rounded-3xl border border-gold/50 bg-white/5 flex items-center justify-center mb-4">
+        <span class="font-serif text-3xl font-bold text-gold">A</span>
+      </div>
+      <div class="font-serif text-3xl font-bold tracking-[0.2em] text-gold">ASIA</div>
+      <div class="font-serif text-lg tracking-[0.25em] text-champagne/90 mt-1">COSMETICS</div>
+      <p class="text-xs text-champagne/60 mt-3">مول سڤن ستارز — مدينة السادات</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 text-champagne backdrop-blur-md border-b border-gold/20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 leading-none">
+        <span class="font-serif text-xl sm:text-2xl font-bold tracking-[0.16em] text-gold">ASIA</span>
+        <span class="h-5 w-px bg-gold/35"></span>
+        <span class="font-serif text-xs sm:text-sm tracking-[0.22em] text-champagne/90 uppercase">COSMETICS</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button id="openCompareHeaderBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-gold/30 text-xs font-bold text-champagne transition-colors cursor-pointer">
+          <span>مقارنة</span>
+          <span id="compareCountHeader" class="px-1.5 py-0.5 rounded-full bg-gold text-obsidian text-[10px] font-black">0</span>
+        </button>
+
+        <button id="openBagHeaderBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold hover:bg-goldLight text-obsidian text-xs sm:text-sm font-extrabold transition-colors cursor-pointer shadow-sm">
+          <span>الشنطة</span>
+          <span id="bagCountHeader" class="min-w-[20px] h-5 px-1.5 rounded-full bg-obsidian text-gold text-[11px] font-black flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="relative overflow-hidden bg-gradient-to-b from-obsidian via-[#241D19] to-champagne text-champagne pt-10 pb-14 px-4 border-b border-blush">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-3xl sm:text-5xl font-black leading-tight mb-2.5">
+        <span class="font-serif tracking-[0.14em] text-gold">ASIA</span>
+        <span class="mx-2 text-champagne/40">/</span>
+        <span class="font-serif tracking-[0.14em] text-champagne">COSMETICS</span>
+      </h1>
+
+      <p class="text-sm sm:text-base font-bold text-goldLight/95 max-w-xl mx-auto leading-relaxed mb-1.5">
+        جمالك يبدأ بتفاصيل تليق بك — اختاري الماركة والدرجة المناسبة، قارني بين المنتجات، وأضيفي بوكس هدايا.
+      </p>
+
+      <p class="text-xs sm:text-sm text-champagne/80 max-w-lg mx-auto leading-relaxed mb-4">
+        أهلاً بكِ في متجرنا؛ يسعدنا مساعدتك في اختيار الأنسب لبشرتك وإرسال طلبك مباشرة على واتساب.
+      </p>
+
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-gold/35 text-gold text-xs font-bold mb-7">
+        <span>مول سڤن ستارز — مدينة السادات</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="#catalog" class="px-7 py-3 rounded-full bg-gold hover:bg-goldLight text-obsidian font-extrabold text-sm transition-colors shadow-luxury">
+          تصفح المنتجات
+        </a>
+        <button id="heroSkinToneBtn" type="button" class="px-6 py-3 rounded-full bg-white/10 hover:bg-white/15 border border-gold/35 text-champagne font-bold text-sm transition-colors cursor-pointer">
+          اختاري لون بشرتك
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <main id="catalog" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryTabs"></div>
+
+      <div class="flex items-center gap-2">
+        <input id="searchInput" type="search" placeholder="ابحثي عن منتج أو ماركة..." class="w-full md:w-64 px-4 py-2.5 rounded-full bg-white border border-blush text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold/40" />
+        <select id="sortSelect" class="px-3.5 py-2.5 rounded-full bg-white border border-blush text-xs sm:text-sm font-bold text-obsidian focus:outline-none focus:ring-2 focus:ring-gold/40 cursor-pointer">
+          <option value="popular">الأكثر طلباً</option>
+          <option value="price-asc">الأقل سعراً</option>
+          <option value="price-desc">الأعلى سعراً</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian text-champagne/80 border-t border-gold/20 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+      <div>
+        <div class="font-serif text-xl font-bold tracking-[0.16em] text-gold">ASIA COSMETICS</div>
+        <p class="text-xs text-champagne/65 mt-1">مول سڤن ستارز — مدينة السادات • واتساب: 01014110028</p>
+      </div>
+      <div class="text-xs text-champagne/60">
+        توصيل 35 ج.م • شحن مجاني للطلبات من 900 ج.م
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bag Button -->
+  <button id="floatingBagBtn" type="button" class="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-obsidian text-gold border border-gold/50 shadow-luxury hover:scale-105 transition-transform cursor-pointer">
+    <span class="text-xs sm:text-sm font-extrabold">الشنطة</span>
+    <span id="floatingBagCount" class="min-w-[22px] h-5 px-1.5 rounded-full bg-gold text-obsidian text-xs font-black flex items-center justify-center">0</span>
+    <span id="floatingBagTotal" class="text-xs font-bold text-champagne">0 ج.م</span>
+  </button>
+
+  <!-- Product Modal -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-lg bg-white rounded-3xl border border-blush shadow-2xl overflow-hidden animate-fade-up max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 bg-champagne border-b border-blush flex items-center justify-between">
+        <div>
+          <span id="modalCategory" class="text-[11px] font-bold text-rosewood"></span>
+          <h3 id="modalTitle" class="text-xl font-black text-obsidian"></h3>
+        </div>
+        <button id="closeProductModalBtn" type="button" class="w-9 h-9 rounded-full bg-white border border-blush text-obsidian font-bold hover:bg-blush/50 cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5">
+        <p id="modalDesc" class="text-xs sm:text-sm text-stone-600 leading-relaxed"></p>
+
+        <div>
+          <label class="block text-xs font-extrabold text-obsidian mb-2">اختاري الماركة</label>
+          <div id="modalBrands" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div id="modalShadesWrap">
+          <label class="block text-xs font-extrabold text-obsidian mb-2">اختاري الدرجة</label>
+          <div id="modalShades" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-champagne border border-blush cursor-pointer">
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold text-obsidian">تغليف بوكس هدايا</div>
+            <div class="text-[11px] text-stone-500">إضافة +45 ج.م للقطعة</div>
+          </div>
+          <input id="modalGiftBox" type="checkbox" class="w-5 h-5 accent-gold cursor-pointer" />
+        </label>
+      </div>
+
+      <div class="px-6 py-4 bg-champagne border-t border-blush flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] text-stone-500">السعر الإجمالي للقطعة</div>
+          <div id="modalPrice" class="text-xl font-black text-obsidian">0 ج.م</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="modalCompareBtn" type="button" class="px-4 py-3 rounded-2xl bg-white border border-blush text-obsidian text-xs font-extrabold hover:bg-blush/40 cursor-pointer">
+            قارن
+          </button>
+          <button id="modalAddToBagBtn" type="button" class="px-5 py-3 rounded-2xl bg-obsidian text-gold text-xs sm:text-sm font-extrabold hover:bg-rosewood hover:text-white transition-colors cursor-pointer">
+            أضيفي للشنطة
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div id="compareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-4xl bg-white rounded-3xl border border-blush shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 bg-champagne border-b border-blush flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-black text-obsidian">مقارنة المنتجات</h3>
+          <p class="text-xs text-stone-500">قارني بين منتجين أو نفس المنتج بماركتين ودرجات مختلفة</p>
+        </div>
+        <button id="closeCompareModalBtn" type="button" class="w-9 h-9 rounded-full bg-white border border-blush text-obsidian font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="compareBody" class="p-6 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- Skin Tone Finder Modal -->
+  <div id="skinToneModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <div class="w-full max-w-2xl bg-white rounded-3xl border border-blush shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 bg-champagne border-b border-blush flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-black text-obsidian">اختاري لون ونوع بشرتك</h3>
+          <p class="text-xs text-stone-500">نرشّحلك الدرجة والروتين الأنسب لبشرتك</p>
+        </div>
+        <button id="closeSkinToneModalBtn" type="button" class="w-9 h-9 rounded-full bg-white border border-blush text-obsidian font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="skinToneBody" class="p-6 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- Bag / Checkout Modal -->
+  <div id="bagModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-obsidian/60 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true">
+    <div class="w-full sm:max-w-xl bg-white rounded-t-3xl sm:rounded-3xl border border-blush shadow-2xl overflow-hidden animate-fade-up max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 bg-champagne border-b border-blush flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-black text-obsidian">شنطة التسوق وإتمام الطلب</h3>
+          <p class="text-xs text-stone-500">أدخلي بياناتك لإرسال الطلب على واتساب</p>
+        </div>
+        <button id="closeBagModalBtn" type="button" class="w-9 h-9 rounded-full bg-white border border-blush text-obsidian font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5">
+        <div class="p-3.5 rounded-2xl bg-champagne border border-blush">
+          <div id="freeShippingText" class="text-xs font-extrabold text-obsidian mb-2"></div>
+          <div class="w-full h-2 rounded-full bg-blush overflow-hidden">
+            <div id="freeShippingBar" class="h-full bg-gold transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="bagItemsList" class="space-y-3"></div>
+
+        <form id="checkoutForm" class="space-y-3 pt-2 border-t border-blush">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="customerName" class="block text-xs font-bold text-obsidian mb-1">الاسم *</label>
+              <input id="customerName" type="text" required placeholder="مثال: سارة محمود" class="w-full px-3.5 py-2.5 rounded-xl bg-champagne border border-blush text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold/40" />
+            </div>
+            <div>
+              <label for="customerPhone" class="block text-xs font-bold text-obsidian mb-1">رقم الموبايل *</label>
+              <input id="customerPhone" type="tel" required placeholder="010xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-champagne border border-blush text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold/40" />
+            </div>
+          </div>
+
+          <div>
+            <label for="customerPhoneConfirm" class="block text-xs font-bold text-obsidian mb-1">تأكيد رقم الموبايل *</label>
+            <input id="customerPhoneConfirm" type="tel" required placeholder="أعيدي كتابة رقم الموبايل" class="w-full px-3.5 py-2.5 rounded-xl bg-champagne border border-blush text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold/40" />
+          </div>
+
+          <div>
+            <label for="customerAddress" class="block text-xs font-bold text-obsidian mb-1">العنوان / المنطقة في السادات *</label>
+            <input id="customerAddress" type="text" required placeholder="مثال: المنطقة السكنية الثالثة - مول سڤن ستارز" class="w-full px-3.5 py-2.5 rounded-xl bg-champagne border border-blush text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold/40" />
+          </div>
+
+          <div>
+            <label for="customerNotes" class="block text-xs font-bold text-obsidian mb-1">ملاحظات إضافية</label>
+            <textarea id="customerNotes" rows="2" placeholder="أي ملاحظات للتوصيل أو التغليف..." class="w-full px-3.5 py-2.5 rounded-xl bg-champagne border border-blush text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-gold/40 resize-none"></textarea>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-champagne border border-blush space-y-1.5 text-xs sm:text-sm">
+            <div class="flex justify-between">
+              <span class="text-stone-600">مجموع المنتجات:</span>
+              <span id="subtotalText" class="font-bold">0 ج.م</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-stone-600">التوصيل:</span>
+              <span id="deliveryText" class="font-bold">35 ج.م</span>
+            </div>
+            <div class="flex justify-between pt-2 border-t border-blush text-base font-black text-obsidian">
+              <span>الإجمالي النهائي:</span>
+              <span id="grandTotalText" class="text-rosewood">0 ج.م</span>
+            </div>
+          </div>
+
+          <p id="checkoutError" class="text-xs font-bold text-red-600 hidden"></p>
+
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-obsidian hover:bg-rosewood text-gold hover:text-white font-extrabold text-sm transition-colors cursor-pointer">
+            إرسال الطلب عبر واتساب
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[90] px-5 py-2.5 rounded-full bg-obsidian text-gold border border-gold/40 text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <script>
+    const WHATSAPP_NUMBER = '201014110028';
+    const GIFT_BOX_FEE = 45;
+    const DELIVERY_FEE = 35;
+    const FREE_DELIVERY_THRESHOLD = 900;
+
+    const CATEGORIES = [
+      { id: 'all', label: 'الكل' },
+      { id: 'face', label: 'بشرة وفاونديشن' },
+      { id: 'lips', label: 'شفاه' },
+      { id: 'mist', label: 'معطرات جسم' },
+      { id: 'care', label: 'سيروم وعناية' },
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 'foundation-velvet',
+        category: 'face',
+        categoryLabel: 'بشرة وفاونديشن',
+        brandName: 'Luxe Velvet',
+        popularRank: 1,
+        hasShades: true,
+        desc: 'تغطية مخملية متوسطة إلى كاملة بثبات طويل وملمس ناعم.',
+        brands: [{ name: 'Luxe Velvet', price: 320 }, { name: 'Glow Silk', price: 410 }],
+        shades: [{ name: 'Ivory 10', hex: '#F3DEC8' }, { name: 'Warm Sand 20', hex: '#E3BE9A' }, { name: 'Honey 30', hex: '#C7966B' }],
+      },
+      {
+        id: 'bb-cushion',
+        category: 'face',
+        categoryLabel: 'بشرة وفاونديشن',
+        brandName: 'Glow Silk',
+        popularRank: 5,
+        hasShades: true,
+        desc: 'كوشن خفيف بإشراقة طبيعية وترطيب مناسب للاستخدام اليومي.',
+        brands: [{ name: 'Glow Silk', price: 390 }, { name: 'Luxe Velvet', price: 350 }],
+        shades: [{ name: 'Porcelain', hex: '#F5E4D3' }, { name: 'Natural Beige', hex: '#DFB995' }],
+      },
+      {
+        id: 'matte-lipstick',
+        category: 'lips',
+        categoryLabel: 'شفاه',
+        brandName: 'Rouge Atelier',
+        popularRank: 2,
+        hasShades: true,
+        desc: 'أحمر شفاه مطفي مريح لا يسبب جفافاً مع ثبات واضح.',
+        brands: [{ name: 'Rouge Atelier', price: 210 }, { name: 'Glossy Lab', price: 245 }],
+        shades: [{ name: 'Velvet Rose', hex: '#B85D68' }, { name: 'Nude Mocha', hex: '#9A6352' }, { name: 'Classic Berry', hex: '#7C2D36' }],
+      },
+      {
+        id: 'lip-oil',
+        category: 'lips',
+        categoryLabel: 'شفاه',
+        brandName: 'Glossy Lab',
+        popularRank: 6,
+        hasShades: true,
+        desc: 'زيت شفاه لامع يغذي الشفاه ويعطي امتلاءً ناعماً.',
+        brands: [{ name: 'Glossy Lab', price: 230 }, { name: 'Rouge Atelier', price: 195 }],
+        shades: [{ name: 'Clear Honey', hex: '#E8C59B' }, { name: 'Pink Quartz', hex: '#D996A5' }],
+      },
+      {
+        id: 'body-mist-amber',
+        category: 'mist',
+        categoryLabel: 'معطرات جسم',
+        brandName: 'Aura Mist',
+        popularRank: 3,
+        hasShades: false,
+        desc: 'معطر جسم دافئ بلمسة فانيليا وعنبر ناعم بعد الشاور.',
+        brands: [{ name: 'Aura Mist', price: 260 }, { name: 'Velvet Breeze', price: 295 }],
+        shades: [],
+      },
+      {
+        id: 'body-mist-floral',
+        category: 'mist',
+        categoryLabel: 'معطرات جسم',
+        brandName: 'Velvet Breeze',
+        popularRank: 7,
+        hasShades: false,
+        desc: 'نفحات زهرية منعشة تدوم لساعات بدون ترك أثر.',
+        brands: [{ name: 'Velvet Breeze', price: 280 }, { name: 'Aura Mist', price: 250 }],
+        shades: [],
+      },
+      {
+        id: 'vitamin-c-serum',
+        category: 'care',
+        categoryLabel: 'سيروم وعناية',
+        brandName: 'Derma Glow',
+        popularRank: 4,
+        hasShades: false,
+        desc: 'سيروم لتوحيد لون البشرة وتعزيز النضارة والمرونة.',
+        brands: [{ name: 'Derma Glow', price: 340 }, { name: 'Vita Lab', price: 380 }],
+        shades: [],
+      },
+      {
+        id: 'hyaluronic-drop',
+        category: 'care',
+        categoryLabel: 'سيروم وعناية',
+        brandName: 'Vita Lab',
+        popularRank: 8,
+        hasShades: false,
+        desc: 'ترطيب عميق سريع الامتصاص لتهدئة البشرة الجافة.',
+        brands: [{ name: 'Vita Lab', price: 360 }, { name: 'Derma Glow', price: 315 }],
+        shades: [],
+      },
+    ];
+
+    const SKIN_TONES = [
+      {
+        id: 'fair',
+        label: 'فاتحة',
+        swatch: '#F4DEC9',
+        undertone: 'أندرتون محايد إلى وردي ناعم',
+        shadeName: 'Ivory 10 / Porcelain',
+        productId: 'foundation-velvet',
+        lipProductId: 'lip-oil',
+        careId: 'vitamin-c-serum',
+        tip: 'الأفضل درجات الفاونديشن الفاتحة المتوازنة حتى لا يظهر فرق واضح مع الرقبة، مع سيروم نضارة خفيف.',
+      },
+      {
+        id: 'medium',
+        label: 'قمحية',
+        swatch: '#DFB68E',
+        undertone: 'أندرتون دافئ ذهبي',
+        shadeName: 'Warm Sand 20 / Natural Beige',
+        productId: 'bb-cushion',
+        lipProductId: 'matte-lipstick',
+        careId: 'hyaluronic-drop',
+        tip: 'تناسبك الدرجات الدافئة والنيود المائل للوردي أو الموكا، وترطيب عميق يحافظ على الجلو.',
+      },
+      {
+        id: 'tan',
+        label: 'سمراء',
+        swatch: '#B9845B',
+        undertone: 'أندرتون ذهبي غني',
+        shadeName: 'Honey 30',
+        productId: 'foundation-velvet',
+        lipProductId: 'matte-lipstick',
+        careId: 'vitamin-c-serum',
+        tip: 'اختاري درجات عسلية دافئة تبرز إشراقة البشرة وتمنع الرمادية مع التغطية.',
+      },
+      {
+        id: 'deep',
+        label: 'داكنة',
+        swatch: '#7E5338',
+        undertone: 'أندرتون دافئ عميق',
+        shadeName: 'Honey 30 / Warm Sand 20',
+        productId: 'foundation-velvet',
+        lipProductId: 'matte-lipstick',
+        careId: 'hyaluronic-drop',
+        tip: 'درجات غنية متوازنة مع ترطيب يبرز الجلو الطبيعي بدون أي أثر رمادي.',
+      },
+    ];
+
+    const SKIN_TYPES = [
+      { id: 'normal', label: 'عادية', careId: 'vitamin-c-serum', note: 'توازن مثالي؛ يليق بها روتين نضارة خفيف مع ثبات مريح.' },
+      { id: 'combination', label: 'مختلطة', careId: 'hyaluronic-drop', note: 'ترطيب متوازن للمناطق الجافة مع تحكم لطيف في اللمعان.' },
+      { id: 'dry', label: 'جافة', careId: 'hyaluronic-drop', note: 'أولوية للترطيب العميق والتركيبات الكريمية لتفادي القشور.' },
+      { id: 'oily', label: 'دهنية', careId: 'vitamin-c-serum', note: 'قوام خفيف سريع الامتصاص يقلل الملمس الدهني ويحافظ على الجلو.' },
+    ];
+
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let sortBy = 'popular';
+    let bag = [];
+    let compareIds = [];
+    let cardSelectedShades = {};
+    let compareSelections = [
+      { productId: PRODUCTS[0].id, brandIdx: 0, shadeIdx: 0, giftBox: false },
+      { productId: PRODUCTS[2].id, brandIdx: 0, shadeIdx: 0, giftBox: false },
+    ];
+    let currentModalProduct = null;
+    let selectedBrandIdx = 0;
+    let selectedShadeIdx = 0;
+    let selectedSkinTone = 'medium';
+    let selectedSkinType = 'normal';
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+        toast.classList.remove('opacity-100');
+      }, 2000);
+    }
+
+    function renderCategories() {
+      const tabsEl = document.getElementById('categoryTabs');
+      tabsEl.innerHTML = CATEGORIES.map((cat) => {
+        const active = cat.id === activeCategory;
+        return `
+          <button type="button" data-cat="${cat.id}" class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-colors cursor-pointer ${
+            active ? 'bg-obsidian text-gold' : 'bg-white text-obsidian border border-blush hover:bg-champagne'
+          }">
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+
+      tabsEl.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderCategories();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const q = searchQuery.trim().toLowerCase();
+
+      let list = PRODUCTS.filter((p) => {
+        const catMatch = activeCategory === 'all' || p.category === activeCategory;
+        const textMatch = !q || p.brandName.toLowerCase().includes(q) || p.categoryLabel.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return catMatch && textMatch;
+      });
+
+      if (sortBy === 'price-asc') list.sort((a, b) => a.brands[0].price - b.brands[0].price);
+      else if (sortBy === 'price-desc') list.sort((a, b) => b.brands[0].price - a.brands[0].price);
+      else list.sort((a, b) => a.popularRank - b.popularRank);
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-stone-500">لا توجد منتجات مطابقة للبحث.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((p, idx) => {
+        const inCompare = compareIds.includes(p.id);
+        const shades = Array.isArray(p.shades) ? p.shades : [];
+        const hasActiveShade = p.hasShades && shades.length > 0 && typeof cardSelectedShades[p.id] === 'number';
+        const activeShadeIdx = hasActiveShade ? Math.min(Math.max(0, cardSelectedShades[p.id]), shades.length - 1) : 0;
+        const activeShade = hasActiveShade ? shades[activeShadeIdx] : null;
+        const shadesStrip = p.hasShades && shades.length > 0
+          ? `
+            <div class="mt-2.5 pt-2 border-t border-blush flex items-center justify-between gap-2" data-shades-bar="true">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${shades.map((s, sIdx) => `
+                  <button
+                    type="button"
+                    data-pick-shade-prod="${p.id}"
+                    data-pick-shade-idx="${sIdx}"
+                    title="${s.name}"
+                    aria-label="${s.name}"
+                    class="w-5 h-5 rounded-full border-2 transition-transform cursor-pointer shrink-0 ${
+                      hasActiveShade && sIdx === activeShadeIdx ? 'border-obsidian ring-2 ring-obsidian/40 scale-110' : 'border-obsidian/35 ring-1 ring-white hover:scale-110'
+                    }"
+                    style="background-color: ${s.hex};"
+                  ></button>
+                `).join('')}
+              </div>
+              <span class="text-[10px] font-extrabold text-rosewood shrink-0 truncate max-w-[95px]">${activeShade ? activeShade.name : `${shades.length} درجات`}</span>
+            </div>
+          `
+          : '';
+        const cardStyle = activeShade
+          ? `style="animation-delay: ${Math.min(idx * 35, 240)}ms; background: linear-gradient(180deg, ${activeShade.hex}38 0%, #FFFFFF 44%); border-color: ${activeShade.hex};"`
+          : `style="animation-delay: ${Math.min(idx * 35, 240)}ms"`;
+        return `
+          <article ${cardStyle} class="animate-fade-up bg-white rounded-3xl border border-blush overflow-hidden shadow-card hover:shadow-luxury transition-all flex flex-col">
+            <div class="relative h-28 bg-gradient-to-br from-champagne to-blush flex items-center justify-center" ${activeShade ? `style="background: linear-gradient(135deg, ${activeShade.hex}55 0%, ${activeShade.hex}22 100%);"` : ''}>
+              <span class="font-serif text-2xl font-bold tracking-[0.18em] text-obsidian/80 select-none">ASIA</span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 text-[10px] font-bold text-obsidian border border-blush">${p.categoryLabel}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-xs font-extrabold text-rosewood">${p.brandName}</span>
+                  <span class="text-sm font-black text-obsidian">${p.brands[0].price} ج.م</span>
+                </div>
+                <p class="text-xs text-stone-500 leading-relaxed line-clamp-2">${p.desc}</p>
+                ${shadesStrip}
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-open-id="${p.id}" class="flex-1 py-2.5 rounded-2xl bg-obsidian hover:bg-rosewood text-gold hover:text-white text-xs font-extrabold transition-colors cursor-pointer">
+                  اختيار وتفاصيل
+                </button>
+                <button type="button" data-cmp-id="${p.id}" class="px-3 py-2.5 rounded-2xl border text-xs font-bold transition-colors cursor-pointer ${
+                  inCompare ? 'bg-gold text-obsidian border-gold' : 'bg-champagne text-obsidian border-blush hover:bg-blush/50'
+                }">
+                  ${inCompare ? 'في المقارنة' : 'قارن'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.openId;
+          const savedShade = typeof cardSelectedShades[id] === 'number' ? cardSelectedShades[id] : 0;
+          openProductModal(id, savedShade);
+        });
+      });
+      grid.querySelectorAll('[data-pick-shade-prod]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.pickShadeProd;
+          const shadeIdx = Number(btn.dataset.pickShadeIdx) || 0;
+          cardSelectedShades[id] = shadeIdx;
+          renderProducts();
+          const prod = PRODUCTS.find((item) => item.id === id);
+          const shadeName = prod?.shades?.[shadeIdx]?.name;
+          if (shadeName) showToast(`تم اختيار درجة ${shadeName}`);
+        });
+      });
+      grid.querySelectorAll('[data-cmp-id]').forEach((btn) => btn.addEventListener('click', () => toggleCompare(btn.dataset.cmpId)));
+    }
+
+    function openProductModal(id, initialShadeIdx = 0) {
+      const p = PRODUCTS.find((item) => item.id === id);
+      if (!p) return;
+      currentModalProduct = p;
+      selectedBrandIdx = 0;
+      selectedShadeIdx = Math.min(Math.max(0, initialShadeIdx), Math.max(0, (p.shades?.length || 1) - 1));
+
+      document.getElementById('modalCategory').textContent = p.categoryLabel;
+      document.getElementById('modalTitle').textContent = p.brandName;
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalGiftBox').checked = false;
+
+      const shadesWrap = document.getElementById('modalShadesWrap');
+      if (p.hasShades && p.shades.length) {
+        shadesWrap.classList.remove('hidden');
+        document.getElementById('modalShades').innerHTML = p.shades.map((s, i) => `
+          <button type="button" data-shade="${i}" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-bold cursor-pointer ${
+            i === selectedShadeIdx ? 'border-obsidian bg-champagne text-obsidian' : 'border-blush bg-white text-stone-600'
+          }">
+            <span class="w-3.5 h-3.5 rounded-full border border-black/15" style="background:${s.hex}"></span>
+            <span>${s.name}</span>
+          </button>
+        `).join('');
+        document.querySelectorAll('#modalShades button').forEach((b) => {
+          b.addEventListener('click', () => {
+            selectedShadeIdx = Number(b.dataset.shade);
+            refreshModalSelection();
+          });
+        });
+      } else {
+        shadesWrap.classList.add('hidden');
+      }
+
+      refreshModalSelection();
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function refreshModalSelection() {
+      const p = currentModalProduct;
+      if (!p) return;
+      const brandsEl = document.getElementById('modalBrands');
+      brandsEl.innerHTML = p.brands.map((b, i) => `
+        <button type="button" data-brand="${i}" class="p-3 rounded-2xl border text-right transition-colors cursor-pointer ${
+          i === selectedBrandIdx ? 'border-obsidian bg-champagne' : 'border-blush bg-white hover:bg-champagne/50'
+        }">
+          <div class="text-xs font-extrabold text-obsidian">${b.name}</div>
+          <div class="text-xs font-bold text-rosewood mt-0.5">${b.price} ج.م</div>
+        </button>
+      `).join('');
+      brandsEl.querySelectorAll('button').forEach((b) => {
+        b.addEventListener('click', () => {
+          selectedBrandIdx = Number(b.dataset.brand);
+          refreshModalSelection();
+        });
+      });
+
+      document.querySelectorAll('#modalShades button').forEach((b, i) => {
+        b.className = `inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-bold cursor-pointer ${
+          i === selectedShadeIdx ? 'border-obsidian bg-champagne text-obsidian' : 'border-blush bg-white text-stone-600'
+        }`;
+      });
+
+      const giftBox = document.getElementById('modalGiftBox').checked;
+      const unitPrice = p.brands[selectedBrandIdx].price + (giftBox ? GIFT_BOX_FEE : 0);
+      document.getElementById('modalPrice').textContent = `${unitPrice} ج.م`;
+    }
+
+    document.getElementById('modalGiftBox').addEventListener('change', refreshModalSelection);
+    document.getElementById('closeProductModalBtn').addEventListener('click', () => {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('modalCompareBtn').addEventListener('click', () => {
+      if (!currentModalProduct) return;
+      compareSelections[0] = { productId: currentModalProduct.id, brandIdx: selectedBrandIdx, shadeIdx: selectedShadeIdx, giftBox: document.getElementById('modalGiftBox').checked };
+      document.getElementById('productModal').classList.add('hidden');
+      document.getElementById('productModal').classList.remove('flex');
+      openCompareModal();
+    });
+
+    document.getElementById('modalAddToBagBtn').addEventListener('click', () => {
+      const p = currentModalProduct;
+      if (!p) return;
+      const brand = p.brands[selectedBrandIdx];
+      const shade = p.hasShades && p.shades[selectedShadeIdx] ? p.shades[selectedShadeIdx].name : '';
+      const giftBox = document.getElementById('modalGiftBox').checked;
+      const unitPrice = brand.price + (giftBox ? GIFT_BOX_FEE : 0);
+      addToBag({ key: `${p.id}|${brand.name}|${shade}|${giftBox ? 'box' : 'plain'}`, id: p.id, name: `${p.categoryLabel} — ${brand.name}`, shade, giftBox, unitPrice });
+      document.getElementById('productModal').classList.add('hidden');
+      document.getElementById('productModal').classList.remove('flex');
+      showToast('تمت الإضافة إلى الشنطة');
+    });
+
+    function addToBag(item) {
+      const existing = bag.find((x) => x.key === item.key);
+      if (existing) existing.qty += 1;
+      else bag.push({ ...item, qty: 1 });
+      updateBagUI();
+    }
+
+    function updateBagUI() {
+      const count = bag.reduce((s, i) => s + i.qty, 0);
+      const subtotal = bag.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+      const delivery = subtotal === 0 || subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+      const grandTotal = subtotal + delivery;
+
+      document.getElementById('bagCountHeader').textContent = count;
+      document.getElementById('floatingBagCount').textContent = count;
+      document.getElementById('floatingBagTotal').textContent = `${subtotal} ج.م`;
+
+      const remaining = Math.max(0, FREE_DELIVERY_THRESHOLD - subtotal);
+      const pct = Math.min(100, Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100));
+      document.getElementById('freeShippingBar').style.width = `${pct}%`;
+      document.getElementById('freeShippingText').textContent = subtotal >= FREE_DELIVERY_THRESHOLD
+        ? 'مبروك! حصلتي على شحن مجاني.'
+        : `أضيفي ${remaining} ج.م للحصول على شحن مجاني (من 900 ج.م)`;
+
+      const listEl = document.getElementById('bagItemsList');
+      if (!bag.length) {
+        listEl.innerHTML = `<div class="text-center py-6 text-xs text-stone-500">الشنطة فارغة حالياً.</div>`;
+      } else {
+        listEl.innerHTML = bag.map((item, idx) => `
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-champagne border border-blush">
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-extrabold text-obsidian truncate">${item.name}</div>
+              <div class="text-[11px] text-stone-500">
+                ${item.shade ? `درجة: ${item.shade}` : 'بدون درجات'}
+                ${item.giftBox ? ' • بوكس هدايا' : ''}
+              </div>
+              <div class="text-xs font-bold text-rosewood mt-0.5">${item.unitPrice * item.qty} ج.م</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-bag-dec="${idx}" class="w-7 h-7 rounded-full bg-white border border-blush font-black cursor-pointer">-</button>
+              <span class="w-5 text-center text-xs font-black">${item.qty}</span>
+              <button type="button" data-bag-inc="${idx}" class="w-7 h-7 rounded-full bg-white border border-blush font-black cursor-pointer">+</button>
+            </div>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('[data-bag-dec]').forEach((b) => b.addEventListener('click', () => {
+          const i = Number(b.dataset.bagDec);
+          if (bag[i].qty > 1) bag[i].qty -= 1;
+          else bag.splice(i, 1);
+          updateBagUI();
+        }));
+        listEl.querySelectorAll('[data-bag-inc]').forEach((b) => b.addEventListener('click', () => {
+          bag[Number(b.dataset.bagInc)].qty += 1;
+          updateBagUI();
+        }));
+      }
+
+      document.getElementById('subtotalText').textContent = `${subtotal} ج.م`;
+      document.getElementById('deliveryText').textContent = subtotal === 0 ? '0 ج.م' : (delivery === 0 ? 'مجاني' : `${delivery} ج.م`);
+      document.getElementById('grandTotalText').textContent = `${grandTotal} ج.م`;
+    }
+
+    function openBagModal() {
+      updateBagUI();
+      const modal = document.getElementById('bagModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    document.getElementById('openBagHeaderBtn').addEventListener('click', openBagModal);
+    document.getElementById('floatingBagBtn').addEventListener('click', openBagModal);
+    document.getElementById('closeBagModalBtn').addEventListener('click', () => {
+      const modal = document.getElementById('bagModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    function toggleCompare(id) {
+      if (compareIds.includes(id)) {
+        compareIds = compareIds.filter((x) => x !== id);
+        showToast('تمت الإزالة من المقارنة');
+      } else {
+        if (compareIds.length >= 2) compareIds.shift();
+        compareIds.push(id);
+        const slotIdx = compareIds.length - 1;
+        const prod = PRODUCTS.find((p) => p.id === id);
+        if (prod) compareSelections[slotIdx] = { productId: prod.id, brandIdx: 0, shadeIdx: 0, giftBox: false };
+        showToast('تمت الإضافة للمقارنة');
+      }
+      document.getElementById('compareCountHeader').textContent = compareIds.length;
+      renderProducts();
+    }
+
+    function getCompareSlotData(slotIdx) {
+      const sel = compareSelections[slotIdx] || { productId: PRODUCTS[0].id, brandIdx: 0, shadeIdx: 0, giftBox: false };
+      const prod = PRODUCTS.find((p) => p.id === sel.productId) || PRODUCTS[0];
+      const brandIdx = Math.min(sel.brandIdx || 0, prod.brands.length - 1);
+      const brand = prod.brands[brandIdx];
+      const shade = prod.hasShades && prod.shades.length ? prod.shades[Math.min(sel.shadeIdx || 0, prod.shades.length - 1)] : null;
+      const unitPrice = brand.price + (sel.giftBox ? GIFT_BOX_FEE : 0);
+      return { sel, prod, brand, shade, unitPrice };
+    }
+
+    function openCompareModal() {
+      if (compareIds.length === 1) compareSelections[0].productId = compareIds[0];
+      else if (compareIds.length >= 2) {
+        compareSelections[0].productId = compareIds[0];
+        compareSelections[1].productId = compareIds[1];
+      }
+      renderCompareModal();
+      const modal = document.getElementById('compareModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderCompareModal() {
+      const body = document.getElementById('compareBody');
+      const left = getCompareSlotData(0);
+      const right = getCompareSlotData(1);
+      const diff = Math.abs(left.unitPrice - right.unitPrice);
+
+      const getSkinProfile = (item) => {
+        if (item.prod.category === 'care') return { glow: 'جلو وترطيب عميق', safety: 'لطيف ومناسب للبشرة الحساسة' };
+        if (item.prod.category === 'face') return { glow: 'إشراقة وتوحيد لون', safety: 'مناسب للتغطية اليومية بدون إجهاد' };
+        if (item.prod.category === 'lips') return { glow: 'لمعان ونعومة للشفاه', safety: 'مرطب لتقليل الجفاف والتشقق' };
+        return { glow: 'انتعاش عطري خفيف', safety: 'الأفضل رشه على الملابس أو الجسم بعيداً عن الوجه' };
+      };
+
+      const score = (item) => (item.prod.category === 'care' ? 3 : item.prod.category === 'face' || item.prod.category === 'lips' ? 2 : 1) + (item.shade ? 1.5 : 0) + (item.sel.giftBox ? 2 : 0) + (item.sel.brandIdx === 1 ? 1.5 : 0);
+      const pickedSlot = score(right) > score(left) ? 1 : 0;
+      const picked = pickedSlot === 1 ? right : left;
+      const pickedSkin = getSkinProfile(picked);
+
+      const renderSlotCard = (slotIdx, data) => {
+        const { sel, prod, brand, shade, unitPrice } = data;
+        return `
+          <div class="p-4 rounded-3xl bg-champagne border border-blush space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-black text-rosewood">الاختيار ${slotIdx + 1}</span>
+              <span class="px-3 py-1 rounded-full bg-obsidian text-gold text-xs font-black">${unitPrice} ج.م</span>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">المنتج</label>
+              <select data-cmp-prod="${slotIdx}" class="w-full px-3 py-2 rounded-xl bg-white border border-blush text-xs font-bold text-obsidian">
+                ${PRODUCTS.map((p) => `<option value="${p.id}" ${p.id === prod.id ? 'selected' : ''}>${p.categoryLabel} — ${p.brandName}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-600 mb-1">الماركة</label>
+              <div class="grid grid-cols-2 gap-2">
+                ${prod.brands.map((b, i) => `
+                  <button type="button" data-cmp-brand="${slotIdx}" data-val="${i}" class="p-2.5 rounded-xl border text-right cursor-pointer ${i === sel.brandIdx ? 'border-obsidian bg-white' : 'border-blush bg-champagne/60'}">
+                    <div class="text-xs font-extrabold text-obsidian">${b.name}</div>
+                    <div class="text-[11px] font-bold text-rosewood">${b.price} ج.م</div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            ${prod.hasShades && prod.shades.length ? `
+              <div>
+                <label class="block text-[11px] font-bold text-stone-600 mb-1">الدرجة</label>
+                <div class="flex flex-wrap gap-1.5">
+                  ${prod.shades.map((s, i) => `
+                    <button type="button" data-cmp-shade="${slotIdx}" data-val="${i}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold cursor-pointer ${i === sel.shadeIdx ? 'border-obsidian bg-white text-obsidian' : 'border-blush bg-champagne/60 text-stone-600'}">
+                      <span class="w-3 h-3 rounded-full border border-black/15" style="background:${s.hex}"></span>
+                      <span>${s.name}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+            <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-blush cursor-pointer text-xs font-bold">
+              <span>بوكس هدايا (+45 ج.م)</span>
+              <input type="checkbox" data-cmp-box="${slotIdx}" ${sel.giftBox ? 'checked' : ''} class="w-4 h-4 accent-gold cursor-pointer" />
+            </label>
+            <button type="button" data-cmp-add="${slotIdx}" class="w-full py-2.5 rounded-2xl bg-obsidian hover:bg-rosewood text-gold hover:text-white text-xs font-extrabold transition-colors cursor-pointer">
+              أضيفي ${brand.name} للشنطة
+            </button>
+          </div>
+        `;
+      };
+
+      body.innerHTML = `
+        <div class="rounded-3xl bg-obsidian text-champagne border border-gold/40 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-gold/20 text-gold text-xs font-extrabold mb-1">نصيحة الخبيرة</span>
+              <h4 class="text-lg sm:text-xl font-black text-champagne">ننصحك بـ ${picked.brand.name}</h4>
+              <p class="text-xs sm:text-sm text-champagne/90 mt-1">${pickedSkin.glow} — ${pickedSkin.safety}.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="px-3.5 py-2 rounded-2xl bg-white/15 border border-gold/30 text-center">
+                <div class="text-[11px] text-champagne/80">فرق السعر</div>
+                <div class="text-sm font-black text-gold">${diff} ج.م</div>
+              </div>
+              <button type="button" data-cmp-add="${pickedSlot}" class="px-4 py-3 rounded-2xl bg-gold hover:bg-goldLight text-obsidian text-xs font-black cursor-pointer">
+                أضيفي الترشيح
+              </button>
+            </div>
+          </div>
+          <p class="text-xs text-champagne/75">تنويه: يُفضّل تجربة كمية بسيطة على المعصم أولاً لاختبار التحسس.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${renderSlotCard(0, left)}
+          ${renderSlotCard(1, right)}
+        </div>
+      `;
+
+      body.querySelectorAll('[data-cmp-prod]').forEach((el) => el.addEventListener('change', () => {
+        compareSelections[Number(el.dataset.cmpProd)] = { productId: el.value, brandIdx: 0, shadeIdx: 0, giftBox: false };
+        renderCompareModal();
+      }));
+      body.querySelectorAll('[data-cmp-brand]').forEach((btn) => btn.addEventListener('click', () => {
+        compareSelections[Number(btn.dataset.cmpBrand)].brandIdx = Number(btn.dataset.val);
+        renderCompareModal();
+      }));
+      body.querySelectorAll('[data-cmp-shade]').forEach((btn) => btn.addEventListener('click', () => {
+        compareSelections[Number(btn.dataset.cmpShade)].shadeIdx = Number(btn.dataset.val);
+        renderCompareModal();
+      }));
+      body.querySelectorAll('[data-cmp-box]').forEach((chk) => chk.addEventListener('change', () => {
+        compareSelections[Number(chk.dataset.cmpBox)].giftBox = chk.checked;
+        renderCompareModal();
+      }));
+      body.querySelectorAll('[data-cmp-add]').forEach((btn) => btn.addEventListener('click', () => {
+        const data = getCompareSlotData(Number(btn.dataset.cmpAdd));
+        const shade = data.shade ? data.shade.name : '';
+        addToBag({ key: `${data.prod.id}|${data.brand.name}|${shade}|${data.sel.giftBox ? 'box' : 'plain'}`, id: data.prod.id, name: `${data.prod.categoryLabel} — ${data.brand.name}`, shade, giftBox: data.sel.giftBox, unitPrice: data.unitPrice });
+        showToast('تمت الإضافة من المقارنة إلى الشنطة');
+      }));
+    }
+
+    document.getElementById('openCompareHeaderBtn').addEventListener('click', openCompareModal);
+    document.getElementById('closeCompareModalBtn').addEventListener('click', () => {
+      const modal = document.getElementById('compareModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    function openSkinToneModal() {
+      renderSkinToneModal();
+      const modal = document.getElementById('skinToneModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderSkinToneModal() {
+      const tone = SKIN_TONES.find((t) => t.id === selectedSkinTone) || SKIN_TONES[1];
+      const skinType = SKIN_TYPES.find((t) => t.id === selectedSkinType) || SKIN_TYPES[0];
+      const mainProd = PRODUCTS.find((p) => p.id === tone.productId) || PRODUCTS[0];
+      const lipProd = PRODUCTS.find((p) => p.id === tone.lipProductId) || PRODUCTS[2];
+      const careProd = PRODUCTS.find((p) => p.id === skinType.careId) || PRODUCTS[6];
+
+      const body = document.getElementById('skinToneBody');
+      body.innerHTML = `
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-obsidian">1. لون البشرة</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${SKIN_TONES.map((t) => `
+              <button type="button" data-skin-tone="${t.id}" class="p-3 rounded-2xl border text-right cursor-pointer ${t.id === tone.id ? 'border-obsidian bg-champagne' : 'border-blush bg-white'}">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="w-4 h-4 rounded-full border border-black/15" style="background:${t.swatch}"></span>
+                  <span class="text-xs font-black text-obsidian">${t.label}</span>
+                </div>
+                <div class="text-[11px] text-stone-500">${t.undertone}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-extrabold text-obsidian">2. نوع البشرة</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${SKIN_TYPES.map((st) => `
+              <button type="button" data-skin-type="${st.id}" class="px-3 py-2.5 rounded-2xl border text-xs font-extrabold cursor-pointer ${st.id === skinType.id ? 'border-obsidian bg-obsidian text-gold' : 'border-blush bg-white text-obsidian'}">
+                ${st.label}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="rounded-3xl bg-obsidian text-champagne border border-gold/40 p-5 space-y-2">
+          <div class="text-xs font-extrabold text-gold">الدرجة المقترحة: ${tone.shadeName} • نوع البشرة: ${skinType.label}</div>
+          <p class="text-xs sm:text-sm text-champagne/95 leading-relaxed">${tone.tip} ${skinType.note}</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          ${[
+            { label: 'الأساس', prod: mainProd, shade: tone.shadeName },
+            { label: 'الشفاه', prod: lipProd, shade: lipProd.shades[0]?.name || '' },
+            { label: 'العناية', prod: careProd, shade: '' },
+          ].map((rec) => {
+            const brand = rec.prod.brands[0];
+            return `
+              <div class="p-4 rounded-2xl bg-champagne border border-blush flex flex-col justify-between gap-3">
+                <div>
+                  <div class="text-[11px] font-bold text-rosewood">${rec.label}</div>
+                  <div class="text-sm font-black text-obsidian">${brand.name}</div>
+                  <div class="text-xs font-bold text-rosewood mt-1">${brand.price} ج.م</div>
+                </div>
+                <button type="button" data-skin-add="${rec.prod.id}" data-skin-shade="${rec.shade}" class="w-full py-2 rounded-xl bg-obsidian text-gold text-xs font-extrabold cursor-pointer">
+                  أضيفي للشنطة
+                </button>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      body.querySelectorAll('[data-skin-tone]').forEach((btn) => btn.addEventListener('click', () => {
+        selectedSkinTone = btn.dataset.skinTone;
+        renderSkinToneModal();
+      }));
+      body.querySelectorAll('[data-skin-type]').forEach((btn) => btn.addEventListener('click', () => {
+        selectedSkinType = btn.dataset.skinType;
+        renderSkinToneModal();
+      }));
+      body.querySelectorAll('[data-skin-add]').forEach((btn) => btn.addEventListener('click', () => {
+        const prod = PRODUCTS.find((p) => p.id === btn.dataset.skinAdd);
+        if (!prod) return;
+        const brand = prod.brands[0];
+        const rawShade = btn.dataset.skinShade || '';
+        const shade = rawShade.split('/')[0].trim();
+        addToBag({ key: `${prod.id}|${brand.name}|${shade}|plain`, id: prod.id, name: `${prod.categoryLabel} — ${brand.name}`, shade, giftBox: false, unitPrice: brand.price });
+        showToast(`تمت إضافة ${brand.name} للشنطة`);
+      }));
+    }
+
+    document.getElementById('heroSkinToneBtn').addEventListener('click', openSkinToneModal);
+    document.getElementById('closeSkinToneModalBtn').addEventListener('click', () => {
+      const modal = document.getElementById('skinToneModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('checkoutError');
+      errEl.classList.add('hidden');
+      if (!bag.length) {
+        errEl.textContent = 'أضيفي منتجاً واحداً على الأقل في الشنطة.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const name = document.getElementById('customerName').value.trim();
+      const normalizePhone = (val) => val.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632)).replace(/\D+/g, '');
+      const phone = normalizePhone(document.getElementById('customerPhone').value);
+      const phoneConfirm = normalizePhone(document.getElementById('customerPhoneConfirm').value);
+      const address = document.getElementById('customerAddress').value.trim();
+      const notes = document.getElementById('customerNotes').value.trim();
+      if (!phone || phone !== phoneConfirm) {
+        errEl.textContent = 'رقم الموبايل غير متطابق مع تأكيد الرقم.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const subtotal = bag.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+      const delivery = subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+      const grandTotal = subtotal + delivery;
+      const itemsLines = bag.map((i) => `- ${i.name}${i.shade ? ` (${i.shade})` : ''}${i.giftBox ? ' [بوكس هدايا]' : ''} × ${i.qty} = ${i.unitPrice * i.qty} ج.م`).join('\n');
+      const msg = ['طلب جديد — ASIA COSMETICS', `الاسم: ${name}`, `الموبايل: ${phone}`, `العنوان: ${address}`, notes ? `ملاحظات: ${notes}` : '', '', 'المنتجات:', itemsLines, '', `مجموع المنتجات: ${subtotal} ج.م`, `التوصيل: ${delivery === 0 ? 'مجاني' : `${delivery} ج.م`}`, `الإجمالي النهائي: ${grandTotal} ج.م`].filter(Boolean).join('\n');
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => { searchQuery = e.target.value; renderProducts(); });
+    document.getElementById('sortSelect').addEventListener('change', (e) => { sortBy = e.target.value; renderProducts(); });
+
+    const splash = document.getElementById('splashScreen');
+    const hideSplash = () => {
+      if (!splash) return;
+      splash.classList.add('hide');
+      splash.style.display = 'none';
+    };
+    if (splash) {
+      splash.addEventListener('click', hideSplash);
+      setTimeout(hideSplash, 900);
+    }
+
+    try {
+      renderCategories();
+      renderProducts();
+      updateBagUI();
+    } catch (err) {
+      console.error('Store render error:', err);
+      hideSplash();
+      const grid = document.getElementById('productsGrid');
+      if (grid) {
+        grid.innerHTML = '<div class="col-span-full p-6 rounded-3xl bg-white border border-blush text-center text-sm font-bold text-rosewood">حدث خطأ أثناء تحميل المنتجات، أعد تحميل المعاينة.</div>';
+      }
+    }
+  </script>
+</body>
+</html>
